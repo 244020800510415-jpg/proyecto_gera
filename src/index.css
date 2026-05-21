@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ============================================
+   BASE STYLES (Mobile First)
+   ============================================ */
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #F8F9FA;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #F8F9FA; }
+::-webkit-scrollbar-thumb { background: #9B0C1C; border-radius: 3px; }
+
+input:focus, textarea:focus, select:focus { outline: none; }
+
+/* ============================================
+   LOGIN - MOBILE BASE
+   ============================================ */
+.login-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1A1A1A 0%, #1f1f1f 50%, #9B0C1C 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+  overflow: hidden;
+}
+
+.login-branding {
+  display: none; /* hidden on mobile */
+}
+
+.login-form-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1;
+}
+
+/* ============================================
+   DASHBOARD - MOBILE BASE
+   ============================================ */
+.app-shell {
+  min-height: 100vh;
+  background: #F8F9FA;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-sidebar {
+  display: none; /* hidden on mobile */
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mobile-header {
+  display: flex; /* visible on mobile */
+}
+
+.content-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 32px;
+}
+
+.movie-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-card-desktop {
+  display: none;
+}
+
+.profile-card-mobile {
+  display: block;
+}
+
+/* ============================================
+   DESKTOP BREAKPOINT (≥ 1024px)
+   ============================================ */
+@media (min-width: 1024px) {
+
+  /* LOGIN - split screen */
+  .login-wrapper {
+    flex-direction: row;
+    padding: 0;
+    align-items: stretch;
+    justify-content: stretch;
+  }
+
+  .login-branding {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #1A1A1A 0%, #2a0a0f 60%, #9B0C1C 100%);
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-branding-decor-1 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(155,12,28,0.15);
+    top: -100px; left: -100px;
+  }
+
+  .login-branding-decor-2 {
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(252,209,22,0.06);
+    bottom: -80px; right: -80px;
+  }
+
+  .login-form-panel {
+    width: 480px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 48px;
+    background: #0f0f0f;
+    overflow-y: auto;
+  }
+
+  .login-card {
+    max-width: 100%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .login-branding-logo { display: block; }
+  .login-mobile-logo { display: none; }
+
+  /* DASHBOARD - sidebar layout */
+  .app-shell {
+    flex-direction: row;
+  }
+
+  .app-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 280px;
+    flex-shrink: 0;
+    background: #1A1A1A;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.2);
+    z-index: 20;
+  }
+
+  .app-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mobile-header {
+    display: none; /* hidden on desktop — sidebar replaces it */
+  }
+
+  .desktop-topbar {
+    display: flex !important;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 32px;
+    background: white;
+    border-bottom: 1px solid #f1f1f1;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .content-scroll {
+    padding: 28px 32px 40px;
+  }
+
+  .movie-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* Desktop topbar visible */
+  .desktop-topbar {
+    display: flex !important;
+  }
+
+  /* Hide mobile search (desktop uses topbar search) */
+  .mobile-search {
+    display: none;
+  }
+
+  /* Movie card desktop: show top poster, hide mini */
+  .card-poster-top {
+    display: block !important;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-poster-mini {
+    display: none !important;
+  }
+
+  .card-row-badge {
+    display: none !important;
+  }
+
+  .card-row {
+    padding: 14px !important;
+  }
+
+  .profile-card-desktop {
+    display: block;
+  }
+
+  .profile-card-mobile {
+    display: none;
+  }
+
+  .tabs-bar {
+    margin: 0 0 24px 0 !important;
+  }
+
+  .content-inner-wrap {
+    max-width: 960px;
+  }
+}
+
+/* ============================================
+   EXTRA LARGE (≥ 1440px)
+   ============================================ */
+@media (min-width: 1440px) {
+  .app-sidebar {
+    width: 300px;
+  }
+
+  .movie-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card-poster-top img,
+  .card-poster-top div {
+    height: 200px !important;
+  }
+
+  .content-scroll {
+    padding: 32px 48px 48px;
+  }
+}
