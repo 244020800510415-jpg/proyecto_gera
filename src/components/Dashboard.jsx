@@ -2,6 +2,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { Search, ChevronDown, Film, History, LogOut, Home, Settings, User, Bell } from 'lucide-react';
 import MovieCard from './MovieCard';
+import ProfileView from './ProfileView';
+import SettingsView from './SettingsView';
 import { PELICULAS_PENDIENTES, PELICULAS_VISTAS, GENEROS, ORDENES } from '../data/mockData';
 
 const VINO = '#9B0C1C';
@@ -15,33 +17,85 @@ const tabVariants = {
 };
 
 const navItems = [
-  { icon: Home, label: 'Inicio', active: true },
+  { icon: Home, label: 'Inicio' },
   { icon: Film, label: 'Mis Películas' },
   { icon: History, label: 'Historial' },
   { icon: User, label: 'Mi Perfil' },
   { icon: Settings, label: 'Configuración' },
 ];
 
+const TITULOS_NAV = {
+  Inicio: '🎬 Películas Pendientes',
+  'Mis Películas': '🎬 Mis Películas',
+  Historial: '📖 Historial de Vistas',
+  'Mi Perfil': '👤 Mi Perfil',
+  Configuración: '⚙️ Configuración',
+};
+
 export default function Dashboard({ usuario, onLogout }) {
   const [tabActiva, setTabActiva] = useState('pendientes');
   const [tabDir, setTabDir] = useState(1);
   const [busqueda, setBusqueda] = useState('');
   const [generoSelec, setGeneroSelec] = useState('Todos los géneros');
-  const [ordenSelec, setOrdenSelec] = useState('Mes actual');
+  const [ordenSelec, setOrdenSelec] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('cecycine-settings'));
+      if (saved?.recordarOrden && saved?.ordenDefault) return saved.ordenDefault;
+    } catch { /* ignore */ }
+    return 'Mes asignado: Julio a Diciembre';
+  });
   const [navActivo, setNavActivo] = useState('Inicio');
+
+  const esVistaPeliculas = ['Inicio', 'Mis Películas', 'Historial'].includes(navActivo);
+
+  const cambiarNav = (label) => {
+    setNavActivo(label);
+    if (label === 'Historial') setTabActiva('historial');
+    else if (label === 'Mis Películas' || label === 'Inicio') setTabActiva('pendientes');
+    setBusqueda('');
+  };
+
+  const handleOrdenDefaultChange = (orden) => {
+    setOrdenSelec(orden);
+    try {
+      const raw = localStorage.getItem('cecycine-settings');
+      const prev = raw ? JSON.parse(raw) : {};
+      localStorage.setItem('cecycine-settings', JSON.stringify({ ...prev, ordenDefault: orden }));
+    } catch { /* ignore */ }
+  };
 
   const cambiarTab = (tab) => {
     if (tab === tabActiva) return;
     setTabDir(tab === 'pendientes' ? -1 : 1);
     setTabActiva(tab);
     setBusqueda('');
+    if (navActivo !== 'Historial' && tab === 'historial') setNavActivo('Historial');
+    if (navActivo !== 'Mis Películas' && navActivo !== 'Inicio' && tab === 'pendientes') setNavActivo('Inicio');
   };
 
-  const peliculasFiltradas = (tabActiva === 'pendientes' ? PELICULAS_PENDIENTES : PELICULAS_VISTAS).filter((p) => {
-    const matchBusqueda = p.titulo.toLowerCase().includes(busqueda.toLowerCase()) || p.genero.toLowerCase().includes(busqueda.toLowerCase());
-    const matchGenero = generoSelec === 'Todos los géneros' || p.genero === generoSelec;
-    return matchBusqueda && matchGenero;
-  });
+  const peliculasFiltradas = (tabActiva === 'pendientes' ? PELICULAS_PENDIENTES : PELICULAS_VISTAS)
+    .filter((p) => {
+      const matchBusqueda = p.titulo.toLowerCase().includes(busqueda.toLowerCase()) || p.genero.toLowerCase().includes(busqueda.toLowerCase());
+      const matchGenero = generoSelec === 'Todos los géneros' || p.genero === generoSelec;
+      return matchBusqueda && matchGenero;
+    })
+    .sort((a, b) => {
+      switch (ordenSelec) {
+        case 'Lanzamiento: más reciente':
+          return new Date(b.fechaLanzamiento) - new Date(a.fechaLanzamiento);
+        case 'Lanzamiento: más antiguo':
+          return new Date(a.fechaLanzamiento) - new Date(b.fechaLanzamiento);
+        case 'Nombre: A-Z':
+          return a.titulo.localeCompare(b.titulo, 'es');
+        case 'Nombre: Z-A':
+          return b.titulo.localeCompare(a.titulo, 'es');
+        case 'Mes asignado: Diciembre a Julio':
+          return b.mesNumero - a.mesNumero;
+        case 'Mes asignado: Julio a Diciembre':
+        default:
+          return a.mesNumero - b.mesNumero;
+      }
+    });
 
   return (
     <div className="app-shell">
@@ -98,7 +152,7 @@ export default function Dashboard({ usuario, onLogout }) {
               return (
                 <motion.button
                   key={label}
-                  onClick={() => setNavActivo(label)}
+                  onClick={() => cambiarNav(label)}
                   whileHover={{ x: 4 }}
                   whileTap={{ scale: 0.97 }}
                   style={{
@@ -142,19 +196,28 @@ export default function Dashboard({ usuario, onLogout }) {
       <div className="app-main">
 
         {/* HEADER MÓVIL (oculto en desktop) */}
-        <MobileHeader usuario={usuario} onLogout={onLogout} />
+        <MobileHeader
+          usuario={usuario}
+          onLogout={onLogout}
+          navActivo={navActivo}
+          onNavigate={cambiarNav}
+        />
 
         {/* TOPBAR DESKTOP (oculto en móvil) */}
         <div className="desktop-topbar" style={{ display: 'none' }}>
           <div style={{ flex: 1 }}>
             <h2 style={{ color: CARBON, fontWeight: 800, fontSize: '20px', margin: 0 }}>
-              {tabActiva === 'pendientes' ? '🎬 Películas Pendientes' : '📖 Historial de Vistas'}
+              {TITULOS_NAV[navActivo]}
             </h2>
             <p style={{ color: '#9ca3af', fontSize: '13px', margin: '2px 0 0' }}>
-              Bienvenido de vuelta, <strong style={{ color: VINO }}>{usuario.nombre.split(' ')[0]}</strong>
+              {esVistaPeliculas ? (
+                <>Bienvenido de vuelta, <strong style={{ color: VINO }}>{usuario.nombre.split(' ')[0]}</strong></>
+              ) : (
+                <>Sección de <strong style={{ color: VINO }}>{navActivo}</strong></>
+              )}
             </p>
           </div>
-          {/* Búsqueda desktop en topbar */}
+          {esVistaPeliculas && (
           <div style={{ position: 'relative', width: '280px' }}>
             <Search size={16} style={{ position: 'absolute', left: '13px', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af' }} />
             <input
@@ -166,6 +229,7 @@ export default function Dashboard({ usuario, onLogout }) {
               onBlur={e => e.target.style.borderColor = '#f1f1f1'}
             />
           </div>
+          )}
           <button style={{ position: 'relative', background: 'none', border: 'none', cursor: 'pointer', padding: '8px', color: '#9ca3af' }}>
             <Bell size={20} />
             <span style={{ position: 'absolute', top: '6px', right: '6px', width: '8px', height: '8px', background: VINO, borderRadius: '50%' }} />
@@ -176,7 +240,8 @@ export default function Dashboard({ usuario, onLogout }) {
         <div className="content-scroll">
           <div className="content-inner-wrap">
 
-            {/* Tarjeta perfil MÓVIL */}
+            {/* Tarjeta perfil MÓVIL — solo en vistas de películas */}
+            {esVistaPeliculas && (
             <motion.div
               className="profile-card-mobile"
               initial={{ opacity: 0, y: 20 }}
@@ -200,8 +265,10 @@ export default function Dashboard({ usuario, onLogout }) {
                 </div>
               </div>
             </motion.div>
+            )}
 
-            {/* TABS */}
+            {/* TABS — solo en vistas de películas */}
+            {esVistaPeliculas && (
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
@@ -227,9 +294,27 @@ export default function Dashboard({ usuario, onLogout }) {
                 </button>
               ))}
             </motion.div>
+            )}
 
-            {/* CONTENIDO FILTROS + LISTA */}
-            <AnimatePresence mode="wait" custom={tabDir}>
+            {/* CONTENIDO PRINCIPAL */}
+            <AnimatePresence mode="wait">
+              {navActivo === 'Mi Perfil' && (
+                <motion.div key="perfil" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+                  <ProfileView usuario={usuario} />
+                </motion.div>
+              )}
+
+              {navActivo === 'Configuración' && (
+                <motion.div key="config" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+                  <SettingsView
+                    onLogout={onLogout}
+                    ordenDefault={ordenSelec}
+                    onOrdenDefaultChange={handleOrdenDefaultChange}
+                  />
+                </motion.div>
+              )}
+
+              {esVistaPeliculas && (
               <motion.div key={tabActiva} custom={tabDir} variants={tabVariants} initial="enter" animate="center" exit="exit">
 
                 {/* Búsqueda MÓVIL */}
@@ -248,14 +333,17 @@ export default function Dashboard({ usuario, onLogout }) {
                 {tabActiva === 'pendientes' && (
                   <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', flexWrap: 'wrap' }}>
                     {[
-                      { value: generoSelec, setter: setGeneroSelec, options: GENEROS, prefix: '' },
-                      { value: ordenSelec, setter: setOrdenSelec, options: ORDENES, prefix: 'Orden: ' },
-                    ].map(({ value, setter, options, prefix }, i) => (
+                      { value: generoSelec, setter: setGeneroSelec, options: GENEROS, aria: 'Filtro de género' },
+                      { value: ordenSelec, setter: setOrdenSelec, options: ORDENES, aria: 'Orden de películas' },
+                    ].map(({ value, setter, options, aria }, i) => (
                       <div key={i} style={{ position: 'relative', flex: '1', minWidth: '140px' }}>
-                        <select value={value} onChange={(e) => setter(e.target.value)}
+                        <select
+                          value={value}
+                          onChange={(e) => setter(e.target.value)}
+                          aria-label={aria}
                           style={{ width: '100%', appearance: 'none', background: 'white', border: '2px solid #f1f1f1', borderRadius: '12px', padding: '10px 28px 10px 12px', fontSize: '12px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', cursor: 'pointer', outline: 'none', boxSizing: 'border-box' }}
                         >
-                          {options.map((o) => <option key={o}>{prefix}{o}</option>)}
+                          {options.map((o) => <option key={o}>{o}</option>)}
                         </select>
                         <ChevronDown size={13} style={{ position: 'absolute', right: '9px', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af', pointerEvents: 'none' }} />
                       </div>
@@ -280,6 +368,7 @@ export default function Dashboard({ usuario, onLogout }) {
                   </motion.div>
                 )}
               </motion.div>
+              )}
             </AnimatePresence>
 
           </div>
@@ -290,11 +379,16 @@ export default function Dashboard({ usuario, onLogout }) {
 }
 
 /* ── Header móvil separado ── */
-function MobileHeader({ usuario, onLogout }) {
+function MobileHeader({ usuario, onLogout, navActivo, onNavigate }) {
   const [menuAbierto, setMenuAbierto] = useState(false);
   const VINO = '#9B0C1C';
   const AMARILLO = '#FCD116';
   const CARBON = '#1A1A1A';
+
+  const handleNav = (label) => {
+    onNavigate(label);
+    setMenuAbierto(false);
+  };
 
   return (
     <>
@@ -344,13 +438,27 @@ function MobileHeader({ usuario, onLogout }) {
                 </div>
               </div>
               <nav style={{ display: 'flex', flexDirection: 'column', gap: '4px', flex: 1 }}>
-                {['Inicio', 'Mis Películas', 'Historial', 'Mi Perfil', 'Configuración'].map((item) => (
-                  <button key={item} onClick={() => setMenuAbierto(false)}
-                    style={{ color: 'rgba(255,255,255,0.7)', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', padding: '11px 14px', borderRadius: '12px', fontSize: '13px', fontWeight: 500, fontFamily: 'Inter, sans-serif' }}
-                  >
-                    {item}
-                  </button>
-                ))}
+                {navItems.map(({ icon: Icon, label }) => {
+                  const isActive = navActivo === label;
+                  return (
+                    <button
+                      key={label}
+                      onClick={() => handleNav(label)}
+                      style={{
+                        display: 'flex', alignItems: 'center', gap: '12px',
+                        color: isActive ? 'white' : 'rgba(255,255,255,0.7)',
+                        background: isActive ? VINO : 'none',
+                        border: 'none', cursor: 'pointer', textAlign: 'left',
+                        padding: '11px 14px', borderRadius: '12px', fontSize: '13px',
+                        fontWeight: isActive ? 700 : 500, fontFamily: 'Inter, sans-serif',
+                        boxShadow: isActive ? '0 4px 16px rgba(155,12,28,0.4)' : 'none',
+                      }}
+                    >
+                      <Icon size={16} />
+                      {label}
+                    </button>
+                  );
+                })}
               </nav>
               <button onClick={() => { setMenuAbierto(false); onLogout(); }}
                 style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#f87171', background: 'none', border: 'none', cursor: 'pointer', padding: '11px 14px', borderRadius: '12px', fontSize: '13px', fontWeight: 600, fontFamily: 'Inter, sans-serif' }}

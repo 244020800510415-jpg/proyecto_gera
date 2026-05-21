@@ -1,10 +1,9 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { Clock, Tag, ClipboardCheck, CheckCircle2 } from 'lucide-react';
+import { Clock, Tag, ClipboardCheck, CheckCircle2, CalendarDays } from 'lucide-react';
 import SurveyModal from './SurveyModal';
 
 const VINO = '#9B0C1C';
-const AMARILLO = '#FCD116';
 const CARBON = '#1A1A1A';
 
 const cardVariants = {
@@ -41,7 +40,7 @@ export default function MovieCard({ pelicula, index, tipo }) {
         <div className="card-poster-top" style={{ display: 'none' }}>
           {!imgError ? (
             <img src={pelicula.imagen} alt={pelicula.titulo}
-              style={{ width: '100%', height: '180px', objectFit: 'cover' }}
+              style={{ width: '100%', height: '180px', objectFit: 'contain', background: '#111827' }}
               onError={() => setImgError(true)}
             />
           ) : (
@@ -69,7 +68,7 @@ export default function MovieCard({ pelicula, index, tipo }) {
           <div className="card-poster-mini" style={{ position: 'relative', flexShrink: 0, width: '80px', height: '112px', borderRadius: '14px', overflow: 'hidden', background: '#f1f5f9', boxShadow: '0 4px 12px rgba(0,0,0,0.12)' }}>
             {!imgError ? (
               <img src={pelicula.imagen} alt={pelicula.titulo}
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#111827' }}
                 onError={() => setImgError(true)}
               />
             ) : (
@@ -105,6 +104,9 @@ export default function MovieCard({ pelicula, index, tipo }) {
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: '#6b7280' }}>
                 <Clock size={11} color={VINO} /> {pelicula.duracion}
+              </span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: '#6b7280' }}>
+                <CalendarDays size={11} color={VINO} /> {pelicula.mesCine}
               </span>
             </div>
 

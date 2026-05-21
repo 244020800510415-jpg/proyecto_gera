@@ -1,11 +1,10 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
-import { Eye, EyeOff, ChevronRight, AlertTriangle, Film } from 'lucide-react';
+import { Eye, EyeOff, ChevronRight, AlertTriangle } from 'lucide-react';
 import { MOCK_USER, MATRICULA_INVALIDA, PASSWORD_INVALIDA } from '../data/mockData';
 
 const VINO = '#9B0C1C';
 const AMARILLO = '#FCD116';
-const CARBON = '#1A1A1A';
 
 const slideVariants = {
   enter: (dir) => ({ x: dir > 0 ? 80 : -80, opacity: 0 }),
