@@ -1,46 +1,16 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { Bell, Moon, Globe, Shield, Info, LogOut, Check } from 'lucide-react';
+import { loadSettings, saveSettings, applyTheme } from '../utils/settings';
 
 const VINO = '#9B0C1C';
-const CARBON = '#1A1A1A';
-
-const STORAGE_KEY = 'cecycine-settings';
-
-const defaultSettings = {
-  notificaciones: true,
-  modoOscuro: false,
-  recordarOrden: true,
-};
-
-function loadSettings() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? { ...defaultSettings, ...JSON.parse(saved) } : defaultSettings;
-  } catch {
-    return defaultSettings;
-  }
-}
-
-function saveSettings(settings) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-}
-
-const cardStyle = {
-  background: 'white',
-  borderRadius: '20px',
-  padding: '20px',
-  border: '1px solid #f1f1f1',
-  boxShadow: '0 2px 12px rgba(0,0,0,0.06)',
-  marginBottom: '16px',
-};
 
 function Toggle({ checked, onChange, label, desc }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', padding: '14px 0', borderBottom: '1px solid #f3f4f6' }}>
+    <div className="theme-settings-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', padding: '14px 0' }}>
       <div style={{ flex: 1 }}>
-        <p style={{ color: CARBON, fontWeight: 600, fontSize: '14px', margin: '0 0 2px' }}>{label}</p>
-        {desc && <p style={{ color: '#9ca3af', fontSize: '12px', margin: 0 }}>{desc}</p>}
+        <p className="theme-settings-label">{label}</p>
+        {desc && <p className="theme-settings-desc">{desc}</p>}
       </div>
       <button
         type="button"
@@ -49,7 +19,7 @@ function Toggle({ checked, onChange, label, desc }) {
         onClick={() => onChange(!checked)}
         style={{
           width: '48px', height: '28px', borderRadius: '14px', border: 'none', cursor: 'pointer',
-          background: checked ? VINO : '#e5e7eb',
+          background: checked ? VINO : 'var(--border)',
           position: 'relative', transition: 'background 0.2s', flexShrink: 0,
         }}
       >
@@ -71,6 +41,7 @@ export default function SettingsView({ onLogout, ordenDefault, onOrdenDefaultCha
     const next = { ...settings, [key]: value };
     setSettings(next);
     saveSettings(next);
+    if (key === 'modoOscuro') applyTheme(value);
     setGuardado(true);
     setTimeout(() => setGuardado(false), 2000);
   };
@@ -85,21 +56,22 @@ export default function SettingsView({ onLogout, ordenDefault, onOrdenDefaultCha
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
+          className="theme-saved-banner"
           style={{
             display: 'flex', alignItems: 'center', gap: '8px',
-            background: '#dcfce7', color: '#16a34a', padding: '10px 14px',
-            borderRadius: '12px', marginBottom: '16px', fontSize: '13px', fontWeight: 600,
+            padding: '10px 14px', borderRadius: '12px', marginBottom: '16px',
+            fontSize: '13px', fontWeight: 600,
           }}
         >
           <Check size={16} /> Cambios guardados
         </motion.div>
       )}
 
-      <div style={cardStyle}>
-        <h3 style={{ color: CARBON, fontWeight: 800, fontSize: '16px', margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <div className="theme-settings-card">
+        <h3 className="theme-settings-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Bell size={18} color={VINO} /> Notificaciones
         </h3>
-        <p style={{ color: '#9ca3af', fontSize: '12px', margin: '0 0 12px' }}>Controla alertas de nuevas películas y encuestas</p>
+        <p className="theme-settings-desc" style={{ margin: '0 0 12px' }}>Controla alertas de nuevas películas y encuestas</p>
         <Toggle
           checked={settings.notificaciones}
           onChange={(v) => updateSetting('notificaciones', v)}
@@ -108,15 +80,15 @@ export default function SettingsView({ onLogout, ordenDefault, onOrdenDefaultCha
         />
       </div>
 
-      <div style={cardStyle}>
-        <h3 style={{ color: CARBON, fontWeight: 800, fontSize: '16px', margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <div className="theme-settings-card">
+        <h3 className="theme-settings-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Moon size={18} color={VINO} /> Apariencia
         </h3>
         <Toggle
           checked={settings.modoOscuro}
           onChange={(v) => updateSetting('modoOscuro', v)}
           label="Modo oscuro"
-          desc="Próximamente: tema oscuro para toda la app"
+          desc="Tema oscuro para toda la aplicación"
         />
         <Toggle
           checked={settings.recordarOrden}
@@ -126,20 +98,20 @@ export default function SettingsView({ onLogout, ordenDefault, onOrdenDefaultCha
         />
       </div>
 
-      <div style={cardStyle}>
-        <h3 style={{ color: CARBON, fontWeight: 800, fontSize: '16px', margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <div className="theme-settings-card">
+        <h3 className="theme-settings-title" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
           <Globe size={18} color={VINO} /> Catálogo
         </h3>
-        <label style={{ color: '#6b7280', fontSize: '12px', fontWeight: 600, display: 'block', marginBottom: '6px' }}>
+        <label className="theme-text-secondary" style={{ fontSize: '12px', fontWeight: 600, display: 'block', marginBottom: '6px' }}>
           Orden por defecto
         </label>
         <select
+          className="theme-select"
           value={ordenDefault}
           onChange={(e) => onOrdenDefaultChange(e.target.value)}
           style={{
-            width: '100%', padding: '12px', borderRadius: '12px', border: '2px solid #f1f1f1',
-            fontSize: '13px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif',
-            background: 'white', cursor: 'pointer',
+            width: '100%', padding: '12px', borderRadius: '12px',
+            fontSize: '13px', fontWeight: 600, fontFamily: 'Inter, sans-serif', cursor: 'pointer',
           }}
         >
           <option>Mes asignado: Julio a Diciembre</option>
@@ -151,11 +123,11 @@ export default function SettingsView({ onLogout, ordenDefault, onOrdenDefaultCha
         </select>
       </div>
 
-      <div style={cardStyle}>
-        <h3 style={{ color: CARBON, fontWeight: 800, fontSize: '16px', margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <div className="theme-settings-card">
+        <h3 className="theme-settings-title" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
           <Shield size={18} color={VINO} /> Cuenta
         </h3>
-        <p style={{ color: '#6b7280', fontSize: '13px', margin: '0 0 12px', lineHeight: 1.5 }}>
+        <p className="theme-text-secondary" style={{ fontSize: '13px', margin: '0 0 12px', lineHeight: 1.5 }}>
           Para cambiar tu contraseña, contacta al administrador de la cineteca escolar.
         </p>
         <button
@@ -164,7 +136,7 @@ export default function SettingsView({ onLogout, ordenDefault, onOrdenDefaultCha
           style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
             width: '100%', padding: '12px', borderRadius: '12px', border: 'none',
-            background: 'rgba(248,113,113,0.12)', color: '#dc2626',
+            background: 'rgba(248,113,113,0.12)', color: '#f87171',
             fontSize: '14px', fontWeight: 700, cursor: 'pointer', fontFamily: 'Inter, sans-serif',
           }}
         >
@@ -172,14 +144,14 @@ export default function SettingsView({ onLogout, ordenDefault, onOrdenDefaultCha
         </button>
       </div>
 
-      <div style={{ ...cardStyle, marginBottom: 0 }}>
+      <div className="theme-settings-card" style={{ marginBottom: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '44px', height: '44px', background: 'rgba(155,12,28,0.08)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '44px', height: '44px', background: 'rgba(155,12,28,0.15)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Info size={20} color={VINO} />
           </div>
           <div>
-            <p style={{ color: CARBON, fontWeight: 700, fontSize: '14px', margin: '0 0 2px' }}>CecyCine v1.0</p>
-            <p style={{ color: '#9ca3af', fontSize: '12px', margin: 0 }}>Cineteca CECyTE Baja California · 2026</p>
+            <p className="theme-settings-label" style={{ fontSize: '14px' }}>CecyCine v1.0</p>
+            <p className="theme-settings-desc">Cineteca CECyTE Baja California · 2026</p>
           </div>
         </div>
       </div>

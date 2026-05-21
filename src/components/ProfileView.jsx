@@ -6,13 +6,6 @@ const VINO = '#9B0C1C';
 const AMARILLO = '#FCD116';
 const CARBON = '#1A1A1A';
 
-const cardStyle = {
-  background: 'white',
-  borderRadius: '20px',
-  padding: '20px',
-  border: '1px solid #f1f1f1',
-  boxShadow: '0 2px 12px rgba(0,0,0,0.06)',
-};
 
 export default function ProfileView({ usuario }) {
   const totalPeliculas = PELICULAS_PENDIENTES.length + PELICULAS_VISTAS.length;
@@ -38,7 +31,7 @@ export default function ProfileView({ usuario }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
     >
-      <div style={{ ...cardStyle, background: `linear-gradient(135deg, ${VINO}, #7a0916)`, border: 'none', marginBottom: '16px', position: 'relative', overflow: 'hidden' }}>
+      <div style={{ background: `linear-gradient(135deg, ${VINO}, #7a0916)`, borderRadius: '20px', padding: '20px', border: 'none', marginBottom: '16px', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', right: '-20px', top: '-20px', width: '100px', height: '100px', background: 'rgba(255,255,255,0.06)', borderRadius: '50%' }} />
         <div style={{ display: 'flex', alignItems: 'center', gap: '18px', position: 'relative' }}>
           <img
@@ -79,26 +72,27 @@ export default function ProfileView({ usuario }) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.08 }}
-            style={cardStyle}
+            className="theme-settings-card"
+            style={{ marginBottom: 0 }}
           >
             <Icon size={20} color={color} style={{ marginBottom: '8px' }} />
-            <p style={{ color: '#9ca3af', fontSize: '11px', fontWeight: 600, margin: '0 0 4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{label}</p>
-            <p style={{ color: CARBON, fontSize: '24px', fontWeight: 800, margin: 0 }}>{value}</p>
+            <p className="theme-settings-desc" style={{ fontWeight: 600, margin: '0 0 4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{label}</p>
+            <p className="theme-settings-title" style={{ fontSize: '24px', margin: 0 }}>{value}</p>
           </motion.div>
         ))}
       </div>
 
-      <div style={cardStyle}>
-        <h3 style={{ color: CARBON, fontWeight: 800, fontSize: '16px', margin: '0 0 16px' }}>Datos del estudiante</h3>
+      <div className="theme-settings-card">
+        <h3 className="theme-settings-title" style={{ margin: '0 0 16px' }}>Datos del estudiante</h3>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           {datos.map(({ icon: Icon, label, value }) => (
-            <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px', background: '#f8f9fa', borderRadius: '12px' }}>
-              <div style={{ width: '36px', height: '36px', background: 'rgba(155,12,28,0.08)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div key={label} className="theme-profile-row" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px', borderRadius: '12px' }}>
+              <div style={{ width: '36px', height: '36px', background: 'rgba(155,12,28,0.15)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Icon size={16} color={VINO} />
               </div>
               <div>
-                <p style={{ color: '#9ca3af', fontSize: '11px', fontWeight: 600, margin: '0 0 2px', textTransform: 'uppercase' }}>{label}</p>
-                <p style={{ color: CARBON, fontSize: '14px', fontWeight: 600, margin: 0 }}>{value}</p>
+                <p className="theme-settings-desc" style={{ fontWeight: 600, margin: '0 0 2px', textTransform: 'uppercase' }}>{label}</p>
+                <p className="theme-settings-label" style={{ fontSize: '14px', margin: 0 }}>{value}</p>
               </div>
             </div>
           ))}

@@ -224,9 +224,10 @@ export default function Dashboard({ usuario, onLogout }) {
               type="text" value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
               placeholder="Buscar películas..."
-              style={{ width: '100%', background: '#f8f9fa', border: '2px solid #f1f1f1', borderRadius: '12px', paddingLeft: '38px', paddingRight: '14px', paddingTop: '10px', paddingBottom: '10px', fontSize: '13px', color: CARBON, fontFamily: 'Inter, sans-serif', outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.2s' }}
+              className="theme-input"
+              style={{ width: '100%', borderRadius: '12px', paddingLeft: '38px', paddingRight: '14px', paddingTop: '10px', paddingBottom: '10px', fontSize: '13px', fontFamily: 'Inter, sans-serif', outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.2s' }}
               onFocus={e => e.target.style.borderColor = VINO}
-              onBlur={e => e.target.style.borderColor = '#f1f1f1'}
+              onBlur={e => e.target.style.borderColor = ''}
             />
           </div>
           )}
@@ -274,7 +275,7 @@ export default function Dashboard({ usuario, onLogout }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.4 }}
               className="tabs-bar"
-              style={{ background: 'white', borderRadius: '20px', padding: '6px', display: 'flex', gap: '4px', boxShadow: '0 2px 12px rgba(0,0,0,0.08)', border: '1px solid #f1f1f1', marginBottom: '16px' }}
+              style={{ borderRadius: '20px', padding: '6px', display: 'flex', gap: '4px', boxShadow: 'var(--shadow-sm)', marginBottom: '16px' }}
             >
               {[
                 { id: 'pendientes', label: 'Películas Pendientes', icon: Film },
@@ -323,9 +324,10 @@ export default function Dashboard({ usuario, onLogout }) {
                   <input id="input-buscar" type="text" value={busqueda}
                     onChange={(e) => setBusqueda(e.target.value)}
                     placeholder="Buscar..."
-                    style={{ width: '100%', background: 'white', border: '2px solid #f1f1f1', borderRadius: '16px', paddingLeft: '40px', paddingRight: '16px', paddingTop: '12px', paddingBottom: '12px', fontSize: '14px', color: CARBON, fontFamily: 'Inter, sans-serif', boxShadow: '0 2px 8px rgba(0,0,0,0.05)', outline: 'none', boxSizing: 'border-box' }}
+                    className="theme-input"
+                    style={{ width: '100%', borderRadius: '16px', paddingLeft: '40px', paddingRight: '16px', paddingTop: '12px', paddingBottom: '12px', fontSize: '14px', fontFamily: 'Inter, sans-serif', boxShadow: 'var(--shadow-sm)', outline: 'none', boxSizing: 'border-box' }}
                     onFocus={e => e.target.style.borderColor = VINO}
-                    onBlur={e => e.target.style.borderColor = '#f1f1f1'}
+                    onBlur={e => e.target.style.borderColor = ''}
                   />
                 </div>
 
@@ -341,7 +343,8 @@ export default function Dashboard({ usuario, onLogout }) {
                           value={value}
                           onChange={(e) => setter(e.target.value)}
                           aria-label={aria}
-                          style={{ width: '100%', appearance: 'none', background: 'white', border: '2px solid #f1f1f1', borderRadius: '12px', padding: '10px 28px 10px 12px', fontSize: '12px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', cursor: 'pointer', outline: 'none', boxSizing: 'border-box' }}
+                          className="theme-select"
+                          style={{ width: '100%', appearance: 'none', borderRadius: '12px', padding: '10px 28px 10px 12px', fontSize: '12px', fontWeight: 600, fontFamily: 'Inter, sans-serif', cursor: 'pointer', outline: 'none', boxSizing: 'border-box' }}
                         >
                           {options.map((o) => <option key={o}>{o}</option>)}
                         </select>
@@ -363,8 +366,8 @@ export default function Dashboard({ usuario, onLogout }) {
                     style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '64px 0', textAlign: 'center' }}
                   >
                     <span style={{ fontSize: '52px', marginBottom: '16px' }}>🎬</span>
-                    <p style={{ color: '#9ca3af', fontWeight: 600, fontSize: '16px', margin: 0 }}>No se encontraron películas</p>
-                    <p style={{ color: '#d1d5db', fontSize: '13px', marginTop: '6px' }}>Intenta con otro término de búsqueda</p>
+                    <p className="theme-text-secondary" style={{ fontWeight: 600, fontSize: '16px', margin: 0 }}>No se encontraron películas</p>
+                    <p className="theme-text-muted" style={{ fontSize: '13px', marginTop: '6px' }}>Intenta con otro término de búsqueda</p>
                   </motion.div>
                 )}
               </motion.div>

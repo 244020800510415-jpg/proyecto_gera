@@ -22,6 +22,7 @@ export default function MovieCard({ pelicula, index, tipo }) {
   return (
     <>
       <motion.div
+        className="theme-card"
         custom={index}
         variants={cardVariants}
         initial="hidden"
@@ -29,9 +30,8 @@ export default function MovieCard({ pelicula, index, tipo }) {
         layout
         whileHover={{ y: -3, boxShadow: '0 12px 40px rgba(0,0,0,0.14)' }}
         style={{
-          background: 'white', borderRadius: '20px',
-          boxShadow: '0 2px 14px rgba(0,0,0,0.07)',
-          overflow: 'hidden', border: '1px solid #f3f4f6',
+          borderRadius: '20px',
+          overflow: 'hidden',
           transition: 'box-shadow 0.25s, transform 0.25s',
           display: 'flex', flexDirection: 'column',
         }}
@@ -40,7 +40,7 @@ export default function MovieCard({ pelicula, index, tipo }) {
         <div className="card-poster-top" style={{ display: 'none' }}>
           {!imgError ? (
             <img src={pelicula.imagen} alt={pelicula.titulo}
-              style={{ width: '100%', height: '180px', objectFit: 'contain', background: '#111827' }}
+              className="poster-img"
               onError={() => setImgError(true)}
             />
           ) : (
@@ -68,7 +68,7 @@ export default function MovieCard({ pelicula, index, tipo }) {
           <div className="card-poster-mini" style={{ position: 'relative', flexShrink: 0, width: '80px', height: '112px', borderRadius: '14px', overflow: 'hidden', background: '#f1f5f9', boxShadow: '0 4px 12px rgba(0,0,0,0.12)' }}>
             {!imgError ? (
               <img src={pelicula.imagen} alt={pelicula.titulo}
-                style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#111827' }}
+                className="poster-img poster-img--mini"
                 onError={() => setImgError(true)}
               />
             ) : (
@@ -86,7 +86,7 @@ export default function MovieCard({ pelicula, index, tipo }) {
           {/* Info */}
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px' }}>
-              <h3 style={{ fontWeight: 700, color: CARBON, fontSize: '15px', margin: 0, lineHeight: 1.3 }}>{pelicula.titulo}</h3>
+              <h3 className="movie-card-title" style={{ fontWeight: 700, color: CARBON, fontSize: '15px', margin: 0, lineHeight: 1.3 }}>{pelicula.titulo}</h3>
               <span className="card-row-badge" style={{
                 flexShrink: 0, background: esPendiente ? '#fef3c7' : '#dcfce7',
                 color: esPendiente ? '#d97706' : '#16a34a',
@@ -99,13 +99,13 @@ export default function MovieCard({ pelicula, index, tipo }) {
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 12px', marginTop: '8px' }}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: '#6b7280' }}>
+              <span className="movie-card-meta" style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: '#6b7280' }}>
                 <Tag size={11} color={VINO} /> {pelicula.genero}
               </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: '#6b7280' }}>
+              <span className="movie-card-meta" style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: '#6b7280' }}>
                 <Clock size={11} color={VINO} /> {pelicula.duracion}
               </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: '#6b7280' }}>
+              <span className="movie-card-meta" style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: '#6b7280' }}>
                 <CalendarDays size={11} color={VINO} /> {pelicula.mesCine}
               </span>
             </div>

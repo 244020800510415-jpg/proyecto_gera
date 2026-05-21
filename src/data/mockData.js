@@ -20,7 +20,7 @@ export const PELICULAS_PENDIENTES = [
     mesCine: 'Julio',
     mesNumero: 7,
     fechaLanzamiento: '2009-08-01',
-    imagen: 'https://upload.wikimedia.org/wikipedia/en/9/9b/Hachiko_poster.jpg',
+    imagen: '/peliculas/hachiko.png',
   },
   {
     id: 2,
@@ -31,7 +31,7 @@ export const PELICULAS_PENDIENTES = [
     mesCine: 'Agosto',
     mesNumero: 8,
     fechaLanzamiento: '1997-03-21',
-    imagen: 'https://upload.wikimedia.org/wikipedia/en/2/2e/Liarliarposter.jpg',
+    imagen: '/peliculas/mentiroso-mentiroso.png',
   },
   {
     id: 3,
@@ -42,7 +42,7 @@ export const PELICULAS_PENDIENTES = [
     mesCine: 'Septiembre',
     mesNumero: 9,
     fechaLanzamiento: '2009-06-26',
-    imagen: 'https://upload.wikimedia.org/wikipedia/en/e/e8/My_Sister%27s_Keeper_poster.jpg',
+    imagen: '/peliculas/la-decision-mas-dificil.png',
   },
   {
     id: 4,
@@ -53,7 +53,7 @@ export const PELICULAS_PENDIENTES = [
     mesCine: 'Octubre',
     mesNumero: 10,
     fechaLanzamiento: '2022-07-29',
-    imagen: 'https://upload.wikimedia.org/wikipedia/en/1/1f/Thirteen_Lives_poster.jpg',
+    imagen: '/peliculas/trece-vidas.png',
   },
   {
     id: 5,
@@ -64,7 +64,7 @@ export const PELICULAS_PENDIENTES = [
     mesCine: 'Noviembre',
     mesNumero: 11,
     fechaLanzamiento: '2019-01-11',
-    imagen: 'https://upload.wikimedia.org/wikipedia/en/6/6e/A_Dog%27s_Way_Home.png',
+    imagen: '/peliculas/un-camino-a-casa.png',
   },
   {
     id: 6,
@@ -75,7 +75,7 @@ export const PELICULAS_PENDIENTES = [
     mesCine: 'Diciembre',
     mesNumero: 12,
     fechaLanzamiento: '2016-06-03',
-    imagen: 'https://upload.wikimedia.org/wikipedia/en/f/fd/Me_Before_You_%28film%29.png',
+    imagen: '/peliculas/yo-antes-de-ti.png',
   },
 ];
 
@@ -90,7 +90,7 @@ export const PELICULAS_VISTAS = [
     mesCine: 'Julio',
     mesNumero: 7,
     fechaLanzamiento: '2009-08-01',
-    imagen: 'https://upload.wikimedia.org/wikipedia/en/9/9b/Hachiko_poster.jpg',
+    imagen: '/peliculas/hachiko.png',
   },
   {
     id: 2,
@@ -102,7 +102,7 @@ export const PELICULAS_VISTAS = [
     mesCine: 'Agosto',
     mesNumero: 8,
     fechaLanzamiento: '1997-03-21',
-    imagen: 'https://upload.wikimedia.org/wikipedia/en/2/2e/Liarliarposter.jpg',
+    imagen: '/peliculas/mentiroso-mentiroso.png',
   },
   {
     id: 3,
@@ -114,7 +114,7 @@ export const PELICULAS_VISTAS = [
     mesCine: 'Septiembre',
     mesNumero: 9,
     fechaLanzamiento: '2009-06-26',
-    imagen: 'https://upload.wikimedia.org/wikipedia/en/e/e8/My_Sister%27s_Keeper_poster.jpg',
+    imagen: '/peliculas/la-decision-mas-dificil.png',
   },
   {
     id: 4,
@@ -126,7 +126,7 @@ export const PELICULAS_VISTAS = [
     mesCine: 'Octubre',
     mesNumero: 10,
     fechaLanzamiento: '2022-07-29',
-    imagen: 'https://upload.wikimedia.org/wikipedia/en/1/1f/Thirteen_Lives_poster.jpg',
+    imagen: '/peliculas/trece-vidas.png',
   },
   {
     id: 5,
@@ -138,7 +138,7 @@ export const PELICULAS_VISTAS = [
     mesCine: 'Noviembre',
     mesNumero: 11,
     fechaLanzamiento: '2019-01-11',
-    imagen: 'https://upload.wikimedia.org/wikipedia/en/6/6e/A_Dog%27s_Way_Home.png',
+    imagen: '/peliculas/un-camino-a-casa.png',
   },
   {
     id: 6,
@@ -150,7 +150,7 @@ export const PELICULAS_VISTAS = [
     mesCine: 'Diciembre',
     mesNumero: 12,
     fechaLanzamiento: '2016-06-03',
-    imagen: 'https://upload.wikimedia.org/wikipedia/en/f/fd/Me_Before_You_%28film%29.png',
+    imagen: '/peliculas/yo-antes-de-ti.png',
   },
 ];
 
